@@ -59,121 +59,302 @@ camera_dict = {
 # Camera gst dict (high resolution, low resolution and format multiple settings tuples with 4 items each)
 camera_gst_dict = {
     "ar0234": [
-        (
-            1920,
-            1080,
-            "default",
-            "video/x-raw,width=1920,height=1080,framerate=60/1",
-            60,
-        ),
-        (1280, 720, "default", "video/x-raw,width=1280,height=720,framerate=60/1", 60),
+        [1920, 1080, "NV12", "video/x-raw,width=1920,height=1080,framerate=60/1", 60],
+        [1920, 1080, "NV12", "video/x-raw,width=1920,height=1080,framerate=30/1", 30],
+        [1920, 1080, "NV12", "video/x-raw,width=1920,height=1080,framerate=24/1", 24],
+        [1920, 1080, "NV12", "video/x-raw,width=1920,height=1080,framerate=15/1", 15],
+        [1280, 720, "NV12", "video/x-raw,width=1280,height=720,framerate=60/1", 60],
+        [1280, 720, "NV12", "video/x-raw,width=1280,height=720,framerate=30/1", 30],
+        [1280, 720, "NV12", "video/x-raw,width=1280,height=720,framerate=24/1", 24],
+        [1280, 720, "NV12", "video/x-raw,width=1280,height=720,framerate=15/1", 15],
+        [1280, 960, "NV12", "video/x-raw,width=1280,height=960,framerate=60/1", 60],
+        [1280, 960, "NV12", "video/x-raw,width=1280,height=960,framerate=30/1", 30],
+        [1280, 960, "NV12", "video/x-raw,width=1280,height=960,framerate=24/1", 24],
+        [1280, 960, "NV12", "video/x-raw,width=1280,height=960,framerate=15/1", 15],
+        [640, 480, "NV12", "video/x-raw,width=640,height=480,framerate=60/1", 60],
+        [640, 480, "NV12", "video/x-raw,width=640,height=480,framerate=30/1", 30],
+        [640, 480, "NV12", "video/x-raw,width=640,height=480,framerate=24/1", 24],
+        [640, 480, "NV12", "video/x-raw,width=640,height=480,framerate=15/1", 15],
+        [640, 640, "NV12", "video/x-raw,width=640,height=640,framerate=60/1", 60],
+        [640, 640, "NV12", "video/x-raw,width=640,height=640,framerate=30/1", 30],
+        [640, 640, "NV12", "video/x-raw,width=640,height=640,framerate=24/1", 24],
+        [640, 640, "NV12", "video/x-raw,width=640,height=640,framerate=15/1", 15],
+        [320, 320, "NV12", "video/x-raw,width=320,height=320,framerate=60/1", 60],
+        [320, 320, "NV12", "video/x-raw,width=320,height=320,framerate=30/1", 30],
+        [320, 320, "NV12", "video/x-raw,width=320,height=320,framerate=24/1", 24],
+        [320, 320, "NV12", "video/x-raw,width=320,height=320,framerate=15/1", 15],
     ],
     "zoomblock": [
-        (
+        [
             1920,
             1080,
             "default",
             "video/x-raw,width=1920,height=1080,framerate=25/1",
             25,
-        ),
-        (1280, 720, "default", "video/x-raw,width=1280,height=720,framerate=25/1", 25),
+        ],
+        [1280, 720, "default", "video/x-raw,width=1280,height=720,framerate=25/1", 25],
     ],
     "boson": [
-        (640, 512, "default", "video/x-raw,width=640,height=512,framerate=60/1", 60),
-        (320, 256, "default", "video/x-raw,width=320,height=256,framerate=60/1", 60),
-        (
+        [640, 512, "default", "video/x-raw,width=640,height=512,framerate=60/1", 60],
+        [320, 256, "default", "video/x-raw,width=320,height=256,framerate=60/1", 60],
+        [
             640,
             512,
             "GRAY8",
             "video/x-raw,width=640,height=512,framerate=60/1,format=GRAY8 ! videoconvert ! video/x-raw,format=NV12",
             60,
-        ),
-        (
+        ],
+        [
             320,
             256,
             "GRAY8",
             "video/x-raw,width=320,height=256,framerate=60/1,format=GRAY8 ! videoconvert ! video/x-raw,format=NV12",
             60,
-        ),
+        ],
     ],
-    # imx sensors use their *.xml from framos-vvcam-module repository
     "imx900": [
-        (
+        [
             1920,
             1080,
             "default",
             "video/x-raw,width=1920,height=1080,framerate=15/1,format=YUY2",
             15,
-        ),
-        (
-            1280,
-            720,
-            "default",
-            "video/x-raw,width=1280,height=720,framerate=15/1,format=YUY2",
-            15,
-        ),
-        # Not supported by vpuenc_h264:
-        # (2048, 1536, "default", "video/x-raw,width=2048,height=1536,framerate=15/1,format=YUY2", 15),
-        (
-            1024,
-            768,
-            "default",
-            "video/x-raw,width=1024,height=768,framerate=15/1,format=YUY2",
-            15,
-        ),
-        (
-            1008,
-            704,
-            "default",
-            "video/x-raw,width=1008,height=704,framerate=15/1,format=YUY2",
-            15,
-        ),
-    ],
-    "imx678": [
-        (
+        ],
+        [
             1920,
             1080,
             "default",
-            "video/x-raw,width=1920,height=1080,framerate=30/1,format=NV12",
+            "video/x-raw,width=1920,height=1080,framerate=30/1,format=YUY2",
             30,
-        ),
-        (
-            1280,
-            720,
-            "default",
-            "video/x-raw,width=1280,height=720,framerate=30/1,format=NV12",
-            30,
-        ),
-    ],
-    "imx662": [
-        (
+        ],
+        [
             1920,
             1080,
             "default",
             "video/x-raw,width=1920,height=1080,framerate=60/1,format=YUY2",
             60,
-        ),
-        (
+        ],
+        [
+            1920,
+            1080,
+            "default",
+            "video/x-raw,width=1920,height=1080,framerate=60/1,format=YUY2",
+            90,
+        ],
+        [
+            1280,
+            720,
+            "default",
+            "video/x-raw,width=1280,height=720,framerate=15/1,format=YUY2",
+            15,
+        ],
+        [
+            1280,
+            720,
+            "default",
+            "video/x-raw,width=1280,height=720,framerate=30/1,format=YUY2",
+            30,
+        ],
+        [
             1280,
             720,
             "default",
             "video/x-raw,width=1280,height=720,framerate=60/1,format=YUY2",
             60,
-        ),
-        (
+        ],
+        [
+            1280,
+            720,
+            "default",
+            "video/x-raw,width=1280,height=720,framerate=60/1,format=YUY2",
+            90,
+        ],
+        [
+            1024,
+            768,
+            "default",
+            "video/x-raw,width=1024,height=768,framerate=15/1,format=YUY2",
+            15,
+        ],
+        [
+            1024,
+            768,
+            "default",
+            "video/x-raw,width=1024,height=768,framerate=30/1,format=YUY2",
+            30,
+        ],
+        [
+            1024,
+            768,
+            "default",
+            "video/x-raw,width=1024,height=768,framerate=60/1,format=YUY2",
+            60,
+        ],
+        [
+            1024,
+            768,
+            "default",
+            "video/x-raw,width=1024,height=768,framerate=60/1,format=YUY2",
+            90,
+        ],
+        [
+            1008,
+            704,
+            "default",
+            "video/x-raw,width=1008,height=704,framerate=15/1,format=YUY2",
+            15,
+        ],
+        [
+            1008,
+            704,
+            "default",
+            "video/x-raw,width=1008,height=704,framerate=30/1,format=YUY2",
+            30,
+        ],
+        [
+            1008,
+            704,
+            "default",
+            "video/x-raw,width=1008,height=704,framerate=60/1,format=YUY2",
+            60,
+        ],
+        [
+            1008,
+            704,
+            "default",
+            "video/x-raw,width=1008,height=704,framerate=60/1,format=YUY2",
+            60,
+        ],
+        [
+            1008,
+            704,
+            "default",
+            "video/x-raw,width=1008,height=704,framerate=60/1,format=YUY2",
+            60,
+        ],
+        [
+            1008,
+            704,
+            "default",
+            "video/x-raw,width=1008,height=704,framerate=60/1,format=YUY2",
+            90,
+        ],
+    ],
+    "imx678": [
+        [
+            1920,
+            1080,
+            "default",
+            "video/x-raw,width=1920,height=1080,framerate=15/1,format=NV12",
+            15,
+        ],
+        [
+            1920,
+            1080,
+            "default",
+            "video/x-raw,width=1920,height=1080,framerate=30/1,format=NV12",
+            30,
+        ],
+        [
+            1280,
+            720,
+            "default",
+            "video/x-raw,width=1280,height=720,framerate=15/1,format=NV12",
+            15,
+        ],
+        [
+            1280,
+            720,
+            "default",
+            "video/x-raw,width=1280,height=720,framerate=30/1,format=NV12",
+            30,
+        ],
+    ],
+    "imx662": [
+        [
+            1920,
+            1080,
+            "default",
+            "video/x-raw,width=1920,height=1080,framerate=15/1,format=YUY2",
+            15,
+        ],
+        [
+            1920,
+            1080,
+            "default",
+            "video/x-raw,width=1920,height=1080,framerate=30/1,format=YUY2",
+            30,
+        ],
+        [
+            1920,
+            1080,
+            "default",
+            "video/x-raw,width=1920,height=1080,framerate=60/1,format=YUY2",
+            60,
+        ],
+        [
+            1280,
+            720,
+            "default",
+            "video/x-raw,width=1280,height=720,framerate=15/1,format=YUY2",
+            15,
+        ],
+        [
+            1280,
+            720,
+            "default",
+            "video/x-raw,width=1280,height=720,framerate=30/1,format=YUY2",
+            30,
+        ],
+        [
+            1280,
+            720,
+            "default",
+            "video/x-raw,width=1280,height=720,framerate=60/1,format=YUY2",
+            60,
+        ],
+        [
+            960,
+            540,
+            "default",
+            "video/x-raw,width=960,height=540,framerate=15/1,format=YUY2",
+            15,
+        ],
+        [
+            960,
+            540,
+            "default",
+            "video/x-raw,width=960,height=540,framerate=30/1,format=YUY2",
+            30,
+        ],
+        [
             960,
             540,
             "default",
             "video/x-raw,width=960,height=540,framerate=60/1,format=YUY2",
             60,
-        ),
-        (
+        ],
+        [
+            640,
+            480,
+            "default",
+            "video/x-raw,width=640,height=480,framerate=15/1,format=YUY2",
+            15,
+        ],
+        [
+            640,
+            480,
+            "default",
+            "video/x-raw,width=640,height=480,framerate=30/1,format=YUY2",
+            30,
+        ],
+        [
             640,
             480,
             "default",
             "video/x-raw,width=640,height=480,framerate=60/1,format=YUY2",
             60,
-        ),
+        ],
     ],
 }
 
@@ -383,6 +564,7 @@ def monitor_cameras_loop(camera_status, interval):
 
         time.sleep(interval)
 
+
 # Use socket to make sure we run only one instance.
 def ensure_single_instance_socket(socket_name="unique_app_socket"):
     global _socket_lock
@@ -394,6 +576,7 @@ def ensure_single_instance_socket(socket_name="unique_app_socket"):
         print("Application is already running.", file=sys.stderr)
         sys.exit(1)
 
+
 if __name__ == "__main__":
     """
     detect_camera_live.py.
@@ -401,7 +584,7 @@ if __name__ == "__main__":
     With user input argument of interval gap in seconds, the program loops to check camera status regularly and restart go2rtc.service if number of items changed.
 
     """
-    
+
     ensure_single_instance_socket()
 
     parser = argparse.ArgumentParser(
