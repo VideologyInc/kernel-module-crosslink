@@ -37,7 +37,7 @@ MAX_CAMERA_ID = 10
 """ Maximum camera index with /dev/video* to detect. """
 
 # camera_dict and camera_gst_dict are default values use by all py
-# if /etc/default/camera_dict.json or /etc/default/camera_gst_dict.json does not exist.
+# if /opt/imx8-isp/camera_dict.json or /opt/imx8-isp/camera_gst_dict.json does not exist.
 
 # Camera key words in device tree and its regular names
 # Currently supports 4 camera types:
